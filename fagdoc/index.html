@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faj Nig Ltd – Oil & Gas</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== BASE ===== */
+* { box-sizing: border-box; margin:0; padding:0; font-family:'Inter', sans-serif; }
+body { background:#f3f2ee; color:#1c1c1c; scroll-behavior:smooth; }
+
+/* ===== HEADER ===== */
+header {
+  display:flex; justify-content:flex-end; align-items:center;
+  padding:18px 22px; background:#ffffff; border-bottom:1px solid #ddd;
+  position:sticky; top:0; z-index:1000;
+}
+.menu-btn { font-size:32px; cursor:pointer; color:#06142d; }
+
+/* ===== MOBILE MENU ===== */
+.mobile-overlay {
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  background:rgba(0,0,0,0.5); backdrop-filter:blur(2px);
+  opacity:0; visibility:hidden; transition:0.3s; z-index:998;
+}
+.mobile-overlay.show { opacity:1; visibility:visible; }
+
+.mobile-menu {
+  position:fixed; top:0; right:-100%; width:80%; max-width:350px; height:100%;
+  background:linear-gradient(180deg,#06142d,#0d1a3d);
+  display:flex; flex-direction:column; padding:100px 25px; gap:25px;
+  transition:right 0.4s ease; z-index:999; overflow-y:auto;
+  border-left:3px solid #8a6b2d; box-shadow:-5px 0 30px rgba(0,0,0,0.3);
+}
+.mobile-menu.show { right:0; }
+.mobile-menu a { color:#fff; text-decoration:none; font-size:20px; font-weight:500; display:flex; justify-content:space-between; align-items:center; cursor:pointer; transition:0.3s; }
+.mobile-menu a:hover { color:#f1c40f; }
+.mobile-submenu { max-height:0; overflow:hidden; display:flex; flex-direction:column; gap:15px; padding-left:20px; transition:max-height 0.3s ease; }
+.dropdown.active .mobile-submenu { max-height:500px; }
+.dropdown.active > a::after { transform: rotate(180deg); }
+.dropdown > a::after { content:'▾'; margin-left:8px; transition: transform 0.3s ease; }
+
+/* ===== HERO ===== */
+.hero {
+  background: linear-gradient(rgba(6,20,45,0.85), rgba(6,20,45,0.85)), url('https://images.unsplash.com/photo-1581092160562-40aa08e78837');
+  background-size:cover; background-position:center;
+  padding:120px 22px; color:#fff; text-align:center;
+}
+.hero small { letter-spacing:3px; font-size:14px; color:#c9d3e6; }
+.hero h1 { font-family:'Playfair Display', serif; font-size:50px; margin:18px 0; }
+.hero p { max-width:700px; margin:auto; font-size:18px; line-height:1.8; }
+.hero button {
+  padding:14px 36px; background:#f1c40f; color:#06142d; border:none; cursor:pointer; font-weight:600; border-radius:6px; margin-top:20px;
+  transition:0.3s;
+}
+.hero button:hover { background:#e6b800; }
+
+/* ===== SECTIONS ===== */
+.section { max-width:1200px; margin:auto; padding:90px 22px; }
+.section h2 { font-family:'Playfair Display', serif; font-size:40px; margin-bottom:40px; }
+.section p { font-size:17px; line-height:1.8; }
+
+/* ===== ADVERTISEMENT ===== */
+.ad-section {
+  background:#06142d; color:#fff; padding:70px 22px; text-align:center; border-radius:8px; margin:50px 0;
+}
+.ad-section h2 { font-family:'Playfair Display', serif; font-size:38px; margin-bottom:20px; color:#f1c40f; }
+.ad-section p { font-size:18px; line-height:1.6; max-width:800px; margin:auto; }
+.ad-section button { padding:12px 30px; font-weight:600; background:#f1c40f; border:none; border-radius:6px; cursor:pointer; margin-top:20px; transition:0.3s; }
+.ad-section button:hover { background:#e6b800; }
+
+/* ===== PRODUCTS ===== */
+.products { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:40px; }
+.product { background:#f9f8f6; border-radius:8px; overflow:hidden; box-shadow:0 5px 20px rgba(0,0,0,0.15); transition:0.3s; }
+.product:hover { transform:translateY(-8px); }
+.product img { width:100%; height:230px; object-fit:cover; }
+.product div { padding:28px; }
+.product h3 { font-family:'Playfair Display', serif; color:#8a6b2d; margin-bottom:12px; }
+
+/* ===== CONTACT ===== */
+.contact form { max-width:520px; margin:auto; }
+.contact input, .contact textarea { width:100%; padding:14px; margin-bottom:18px; font-size:15px; border:none; border-radius:4px; }
+.contact button { padding:14px 36px; background:#8a6b2d; color:#fff; border:none; cursor:pointer; border-radius:4px; transition:0.3s; }
+.contact button:hover { background:#f1c40f; color:#06142d; }
+
+/* ===== FOOTER ===== */
+footer { background:#030b1a; color:#9aa3b5; text-align:center; padding:22px; font-size:13px; }
+
+/* ===== WHATSAPP ===== */
+.whatsapp { position:fixed; bottom:20px; right:20px; background:#25d366; color:#fff; padding:14px 18px; border-radius:50px; text-decoration:none; font-size:14px; }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){ .menu-btn{display:block;} }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-overlay" id="overlay" onclick="toggleMenu()"></div>
+<div class="mobile-menu" id="nav">
+  <a href="#home" onclick="toggleMenu()">Home</a>
+  <a href="#about" onclick="toggleMenu()">About Us</a>
+  <div class="dropdown" onclick="toggleDropdown(event)">
+    <a href="#">Products</a>
+    <div class="mobile-submenu">
+      <a href="#crude" onclick="toggleMenu()">Premium Crude Oil</a>
+      <a href="#gas" onclick="toggleMenu()">Natural Gas</a>
+      <a href="#lubricants" onclick="toggleMenu()">Lubricants</a>
+      <a href="#additive" onclick="toggleMenu()">Oil Additives</a>
+    </div>
+  </div>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <small>EXPERTISE IN ENERGY</small>
+  <h1>Driving innovation in oil & gas</h1>
+  <p>Faj Nig Ltd delivers premium petroleum products and reliable energy solutions worldwide.</p>
+  <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get In Touch</button>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <h2>About Faj Nig Ltd</h2>
+  <p>We specialize in crude oil, natural gas, petroleum lubricants, and energy logistics, serving local and international clients with excellence. Our mission is to provide innovative, sustainable, and reliable energy solutions.</p>
+  <p>Our expert team ensures safe operations, high-quality products, and client satisfaction across all industries we serve.</p>
+</section>
+
+<!-- ADVERTISEMENT -->
+<section class="ad-section">
+  <h2>Exclusive Energy Solutions</h2>
+  <p>Premium crude oil, natural gas, high-performance lubricants, and additives for industrial and commercial needs.</p>
+  <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Request a Quote</button>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <h2>Our Products</h2>
+  <div class="products">
+    <div class="product" id="crude">
+      <img src="https://images.unsplash.com/photo-1610914924174-74c5b53f4c0c" alt="Crude Oil">
+      <div>
+        <h3>Premium Crude Oil</h3>
+        <p>Top-tier crude oil for industrial and export use.</p>
+      </div>
+    </div>
+    <div class="product" id="gas">
+      <img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231" alt="Natural Gas">
+      <div>
+        <h3>Natural Gas Supply</h3>
+        <p>Clean and efficient gas solutions for industries.</p>
+      </div>
+    </div>
+    <div class="product" id="lubricants">
+      <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2" alt="Lubricants">
+      <div>
+        <h3>Petroleum Lubricants</h3>
+        <p>High-performance lubricants for heavy machinery.</p>
+      </div>
+    </div>
+    <div class="product" id="additive">
+      <img src="https://images.unsplash.com/photo-1610442752505-1f7de74e5b57" alt="Oil Additives">
+      <div>
+        <h3>Oil Additives</h3>
+        <p>Advanced oil additives to improve engine performance and longevity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <h2>Get in Touch</h2>
+  <form>
+    <input type="text" placeholder="Full Name" required>
+    <input type="email" placeholder="Email Address" required>
+    <textarea placeholder="Message"></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<footer>
+  © 2026 Faj Nig Ltd. All rights reserved.
+</footer>
+
+<a class="whatsapp" href="https://wa.me/2347032386595" target="_blank">WhatsApp</a>
+
+<script>
+function toggleMenu(){
+  document.getElementById('nav').classList.toggle('show');
+  document.getElementById('overlay').classList.toggle('show');
+}
+function toggleDropdown(event){
+  if(window.innerWidth <= 768){
+    event.currentTarget.classList.toggle('active');
+  }
+}
+</script>
+
+</body>
+</html>
